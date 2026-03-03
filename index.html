@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Transport portal</title>
+    <style>
+    nav{ background:#996428; padding:10px 15px; display:flex; justify-content:flex-end; }
+    nav a{ color:rgb(255, 255, 255); text-decoration:none; margin-left:30px; }
+    @media (max-width: 600px){
+            body{ font-size: 14px; }
+            nav{ flex-direction: column; align-items: flex-start; }
+            nav a{ margin: 8px 0;}
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1 style="text-align:center; margin:0;">City Transport Information System</h1>
+    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="route-card.html">Routes</a>
+        <a href="route-stops.html">Stops</a>
+        <a href="service-category.html">Services</a>
+        <a href="schedule-table.html">Schedules</a>
+        <a href="feedback-form.html">Feedback</a>
+        <a href="transport-links.html">Links</a>
+    </nav>
+
+    <main>
+        <div id="welcomeMessage"></div>
+        <p>
+            Urban citizens often face difficulties in accessing accurate and up-to-date public
+            transport information such as route details, stop sequences, service schedules,and 
+            delay notifications. Existing systems are either fragmented across multiple platforms 
+            or lack a user-friendly interface for quick access.
+        </p>
+        <p>
+            This portal provides accurate and up-to-date information about public transport
+            routes, stops, schedules, and services to help citizens travel easily.
+        </p>
+        <p id="availabilityMessage"></p>
+        <p id="datetime" ></p>
+    </main>
+    <footer>
+        © 2026 City Transport Authority
+    </footer>
+
+    <script>
+        alert("Welcome to Smart City Transport Portal");
+        document.getElementById("welcomeMessage").innerHTML =
+            "<h2 style='text-align:center; color:rgb(98, 32, 32);'>Welcome to Smart City Transport Portal</h2>";
+        console.log("Welcome to Smart City Transport Portal");
+
+        var currentDate = new Date();
+        document.getElementById("datetime").innerHTML = "Current Date and Time: " + currentDate;
+    </script>
+    <script>
+        var hour = new Date().getHours();
+        var message;
+        var color;
+        if (hour >= 6 && hour <= 22) {
+            message = "Bus Service is Available.";
+            color = "green";
+        } else {
+            message = "Bus Service is Not Available (Night Hours).";
+            color = "red";
+        }
+        var element = document.getElementById("availabilityMessage");
+        element.innerHTML = message;
+        element.style.color = color;
+        element.style.fontWeight = "bold";
+    </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Schedule</title>
+    <style>
+        table { border-collapse: collapse; width: 80%; margin-left: auto; margin-right: auto; }
+        th, td { border: 1px solid black; padding: 8px; text-align: center; }
+        body{ font-family: Arial, sans-serif; margin:0; min-height:100vh; display:flex; flex-direction:column; background-color: rgb(239, 235, 224);}
+        nav{ background:#996428; padding:10px 15px; display:flex; justify-content:flex-end; }
+        nav a{ color:white; text-decoration:none; margin-left:30px; }
+        nav a:hover{ color: #ffd966; text-decoration: underline; transition: 0.3s ease; }
+
+        .delay-container { text-align: center; margin: 15px 0; }
+        .delay-btn { padding: 8px 18px; width: auto; display: inline-block; cursor: pointer; }
+
+        @media (max-width: 600px){
+            body{ font-size: 14px; }
+            nav{ flex-direction: column; align-items: flex-start; }
+            nav a{ margin: 8px 0;}
+            table{ width: 100%; margin: 10px 0;}
+        }
+        .delay-alert{ background-color: #ff4d4d; color: white; padding: 12px 20px; margin: 15px auto; width: fit-content; font-weight: bold; border-radius: 5px; animation: blink 1s infinite; }
+        @keyframes blink{
+            0%   { opacity: 1; }
+            50%  { opacity: 0.4; }
+            100% { opacity: 1; } 
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="route-card.html">Routes</a>
+        <a href="route-stops.html">Stops</a>
+        <a href="service-category.html">Services</a>
+        <a href="schedule-table.html">Schedules</a>
+        <a href="feedback-form.html">Feedback</a>
+        <a href="transport-links.html">Links</a>
+    </nav>
+    <hr>
+
+    <div class="delay-container">
+        <button onclick="showDelay()" class="delay-btn">
+            Check Delay Status
+        </button>
+    </div>
+    <p id="delayMessage" style="text-align:center;"></p>
+
+    <hr>
+    <table id="scheduleTable">
+        <caption>Daily Transport Schedule (All Routes & Stops)</caption>
+        <tr>
+            <th>Route No</th>
+            <th>Stop Name</th>
+            <th>Arrival Time</th>
+            <th>Departure Time</th>
+        </tr>
+    </table>
+    <hr>
+    <script>
+        function showDelay() {
+            document.getElementById("delayMessage").innerHTML =
+                "⚠ Route 10C is delayed by 15 minutes due to traffic.";
+        }
+
+
+        var schedule = [
+            // Route 24A
+            {route:"24A", stop:"City Center", arrival:"08:00", departure:"08:02"},
+            {route:"24A", stop:"Main Market", arrival:"08:15", departure:"08:17"},
+            {route:"24A", stop:"Central Park", arrival:"08:30", departure:"08:32"},
+            {route:"24A", stop:"Airport", arrival:"08:50", departure:"—"},
+
+            // Route 18B
+            {route:"18B", stop:"Railway Station", arrival:"09:00", departure:"09:02"},
+            {route:"18B", stop:"Clock Tower", arrival:"09:15", departure:"09:17"},
+            {route:"18B", stop:"City Square", arrival:"09:30", departure:"09:32"},
+            {route:"18B", stop:"Bus Terminal", arrival:"09:45", departure:"—"},
+
+            // Route 10C
+            {route:"10C", stop:"University Gate", arrival:"10:00", departure:"10:02"},
+            {route:"10C", stop:"Library Road", arrival:"10:15", departure:"10:17"},
+            {route:"10C", stop:"Tech Park", arrival:"10:30", departure:"10:32"},
+            {route:"10C", stop:"City Mall", arrival:"10:50", departure:"—"},
+
+            // Route 7D
+            {route:"7D", stop:"Industrial Area", arrival:"11:00", departure:"11:02"},
+            {route:"7D", stop:"Factory Circle", arrival:"11:15", departure:"11:17"},
+            {route:"7D", stop:"Community Hall", arrival:"11:30", departure:"11:32"},
+            {route:"7D", stop:"Residential Colony", arrival:"11:45", departure:"—"}
+        ];
+
+        function generateSchedule() {
+            var table = document.getElementById("scheduleTable");
+            for (var i = 0; i < schedule.length; i++) {
+                var row = table.insertRow();
+
+                row.insertCell(0).innerHTML = schedule[i].route;
+                row.insertCell(1).innerHTML = schedule[i].stop;
+                row.insertCell(2).innerHTML = schedule[i].arrival;
+                row.insertCell(3).innerHTML = schedule[i].departure;
+            }
+        }
+
+        generateSchedule();
+
+    </script>
+</body>
+</html>

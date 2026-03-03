@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Citizen Feedback Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- INTERNAL CSS -->
+    <style>
+        body{ font-family: Arial, sans-serif; margin:0; background-color: rgb(239, 235, 224); }
+        nav{ background:#996428; padding:10px 15px; display:flex; justify-content:flex-end; flex-wrap: wrap; }
+        nav a{ color:white; text-decoration:none; margin-left:20px; }
+        nav a:hover{ color:#ffd966; text-decoration:underline; }
+        .form{ max-width:500px; margin:30px auto; padding:20px; background:white; border-radius:8px; }
+        label{ display:block; margin-top:10px; font-weight:bold; }
+        input, select, textarea{ width:100%; padding:8px; margin-top:5px; box-sizing:border-box; }
+        button{ margin-top:15px; padding:10px; width:100%; background:#996428; color:white; border:none; font-size:16px; cursor:pointer; }
+        button:hover{ background:#7a4f1f; }
+
+        /* Validation Styling */
+        .error{ color:red; font-size:12px; }
+        .input-error{ border:2px solid red; }
+        .input-success{ border:2px solid green; }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="route-card.html">Routes</a>
+        <a href="route-stops.html">Stops</a>
+        <a href="service-category.html">Services</a>
+        <a href="schedule-table.html">Schedules</a>
+        <a href="feedback-form.html">Feedback</a>
+        <a href="transport-links.html">Links</a>
+    </nav>
+
+    <!-- Form -->
+    <div class="form">
+        <h2>Citizen Feedback</h2>
+        <form id="feedbackForm" novalidate>
+
+            <label>Name</label>
+            <input type="text" id="name">
+            <span class="error" id="nameError"></span>
+
+            <label>Contact Number</label>
+            <input type="text" id="contact">
+            <span class="error" id="contactError"></span>
+
+            <label>Email ID</label>
+            <input type="email" id="email">
+            <span class="error" id="emailError"></span>
+
+            <label>Age</label>
+            <input type="number" id="age">
+            <span class="error" id="ageError"></span>
+
+            <label>Route</label>
+            <select id="route">
+                <option value="">Select Route</option>
+                <option>24A</option>
+                <option>18B</option>
+                <option>10C</option>
+                <option>7D</option>
+            </select>
+            <span class="error" id="routeError"></span>
+
+            <label>Feedback</label>
+            <textarea id="feedback" rows="4"></textarea>
+            <span class="error" id="feedbackError"></span>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- JAVASCRIPT VALIDATION -->
+    <script>
+    const form = document.getElementById("feedbackForm");
+    const nameField = document.getElementById("name");
+    const contactField = document.getElementById("contact");
+    const emailField = document.getElementById("email");
+    const ageField = document.getElementById("age");
+    const routeField = document.getElementById("route");
+    const feedbackField = document.getElementById("feedback");
+
+    function showError(field, errorId, message){
+        document.getElementById(errorId).innerText = message;
+        field.classList.add("input-error");
+        field.classList.remove("input-success");
+    }
+
+    function showSuccess(field, errorId){
+        document.getElementById(errorId).innerText = "";
+        field.classList.remove("input-error");
+        field.classList.add("input-success");
+    }
+
+    /* Real-time Validations */
+
+    // Name
+    nameField.addEventListener("input", () => {
+        const pattern = /^[A-Za-z ]+$/;
+        if(nameField.value.trim() === "" || !pattern.test(nameField.value)){
+            showError(nameField, "nameError", "Name must contain only letters.");
+        } else {
+            showSuccess(nameField, "nameError");
+        }
+    });
+
+    // Contact
+    contactField.addEventListener("input", () => {
+        const pattern = /^[0-9]{10}$/;
+        if(!pattern.test(contactField.value)){
+            showError(contactField, "contactError", "Enter valid 10-digit mobile number.");
+        } else {
+            showSuccess(contactField, "contactError");
+        }
+    });
+
+    // Email
+    emailField.addEventListener("input", () => {
+        if(!emailField.checkValidity()){
+            showError(emailField, "emailError", "Enter valid email address.");
+        } else {
+            showSuccess(emailField, "emailError");
+        }
+    });
+
+    // Age
+    ageField.addEventListener("input", () => {
+        if(ageField.value < 1 || ageField.value > 100 || ageField.value === ""){
+            showError(ageField, "ageError", "Age must be between 1 and 100.");
+        } else {
+            showSuccess(ageField, "ageError");
+        }
+    });
+
+    // Feedback
+    feedbackField.addEventListener("input", () => {
+        if(feedbackField.value.length < 10){
+            showError(feedbackField, "feedbackError", "Feedback must be at least 10 characters.");
+        } else {
+            showSuccess(feedbackField, "feedbackError");
+        }
+    });
+
+    // Submit Validation
+    form.addEventListener("submit", (event) => {
+        if(
+            nameField.classList.contains("input-error") ||
+            contactField.classList.contains("input-error") ||
+            emailField.classList.contains("input-error") ||
+            ageField.classList.contains("input-error") ||
+            feedbackField.classList.contains("input-error") ||
+            routeField.value === ""
+        ){
+            event.preventDefault();
+            alert("Please correct all errors before submitting.");
+        } else {
+            alert("Feedback submitted successfully!");
+        }
+    });
+    </script>
+</body>
+</html>
